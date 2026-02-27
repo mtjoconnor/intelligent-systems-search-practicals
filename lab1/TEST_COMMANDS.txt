@@ -1,0 +1,51 @@
+Practical 1 test evidence commands
+
+1. Build/setup
+Command:
+mkdir -p out && javac -d out $(find src -name '*.java')
+Expected:
+- Exit code 0
+- No compiler errors
+
+2. Required algorithm comparison run
+Command:
+java -cp out npuzzle.Practical1Comparison
+Expected:
+- Prints all required sections:
+  - === Breadth-first tree search ===
+  - === Breadth-first graph search ===
+  - === Depth-first tree search ===
+  - === Depth-first graph search ===
+  - === Iterative deepening tree search (optional) ===
+- Each section prints:
+  - Solution depth
+  - Solution path cost
+  - Generated nodes
+  - Maximum frontier size
+- Reference values from current run:
+  - BFS tree: generated 10, max frontier 7
+  - BFS graph: generated 8, max frontier 5
+  - DFS tree: generated 4, max frontier 3
+  - DFS graph: generated 4, max frontier 3
+  - Iterative deepening (optional): generated 5, max frontier 3
+
+3. Custom positive checks (equality/frontier/A* arithmetic/graph duplicate behavior)
+Command:
+java -cp out tests.LabSelfTest
+Expected:
+- Output contains: PASS: all checks passed
+- Exit code 0
+
+4. Custom negative/runtime check (invalid action type for Tiles)
+Command:
+java -cp out tests.LabSelfTest invalid-action
+Expected:
+- Output contains: PASS: caught ClassCastException for invalid action
+- Exit code 0
+
+5. Expected-failure CLI usage check
+Command:
+java -cp out tests.LabSelfTest unknown; echo EXIT_CODE:$?
+Expected:
+- stderr contains: Unknown mode. Use: all or invalid-action
+- Printed line contains: EXIT_CODE:2

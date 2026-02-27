@@ -1,0 +1,58 @@
+Practical 2 test evidence commands
+
+1. Build/setup
+Command:
+mkdir -p out && javac -d out $(find src -name '*.java')
+Expected:
+- Exit code 0
+- No compiler errors
+
+2. Required A* comparison run (n-puzzle)
+Command:
+java -cp out npuzzle.Practical2Comparison
+Expected:
+- Prints both required sections:
+  - === A* tree search ===
+  - === A* graph search ===
+- Each section prints:
+  - Solution depth
+  - Solution path cost
+  - Generated nodes
+  - Maximum frontier size
+- Reference values from current run:
+  - A* tree: depth 13, generated 964, max frontier 613
+  - A* graph: depth 13, generated 224, max frontier 91
+
+3. Baseline comparison command (for Practical 1 vs Practical 2 discussion)
+Command:
+java -cp out npuzzle.Practical1HardBaseline
+Expected:
+- Prints:
+  - === Breadth-first tree search baseline ===
+  - === Breadth-first graph search baseline ===
+- Reference values from current run:
+  - BFS tree baseline: depth 13, generated 2298274, max frontier 1473871
+  - BFS graph baseline: depth 13, generated 4359, max frontier 1592
+
+4. Optional Romania A* heuristic run
+Command:
+java -cp out tour.Practical2OptionalRomaniaComparison
+Expected:
+- Prints:
+  - === A* tree search (optional) ===
+  - === A* graph search (optional) ===
+- Both sections include depth/path cost/generated/max-frontier metrics
+
+5. Custom positive checks
+Command:
+java -cp out tests.LabSelfTest
+Expected:
+- Output contains: PASS: all checks passed
+- Exit code 0
+
+6. Expected-failure CLI usage check
+Command:
+java -cp out tests.LabSelfTest unknown; echo EXIT_CODE:$?
+Expected:
+- stderr contains: Unknown mode. Use: all or invalid-action
+- Printed line contains: EXIT_CODE:2
